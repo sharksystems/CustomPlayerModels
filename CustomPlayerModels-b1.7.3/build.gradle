@@ -1,7 +1,7 @@
 plugins {
 	id 'maven-publish'
-	id 'fabric-loom' version '1.15.3'
-	id 'babric-loom-extension' version '1.15.3'
+	alias(libs.plugins.fabricLoom)
+	alias(libs.plugins.babricLoomExtension)
 }
 
 version = project.mod_version
@@ -92,11 +92,11 @@ dependencies {
 	mappings "net.glasslauncher:biny:${project.yarn_mappings}:v2"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	implementation "org.slf4j:slf4j-api:1.8.0-beta4"
-	implementation 'org.apache.logging.log4j:log4j-slf4j18-impl:2.17.2'
-	implementation "blue.endless:jankson:1.2.1"
+	implementation libs.slf4jApi
+	implementation libs.log4jSlf4jImpl
+	implementation libs.jankson
 	
-	compileOnly "com.mojang:brigadier:1.0.18"
+	compileOnly libs.brigadier
 
 	modImplementation "net.modificationstation:StationAPI:${project.stapi_version}"
 
@@ -104,7 +104,7 @@ dependencies {
 	/*modImplementation("com.github.calmilamsy:ModMenu:${project.modmenu_version}") {
 		transitive false
 	}*///Jitpack lost the artifact
-	modImplementation('maven.modrinth:modmenu-beta:1.8.5-beta.3')
+	modImplementation(libs.modmenuBeta)
 	modImplementation("net.glasslauncher.mods:GlassConfigAPI:${project.gcapi_version}") {
 		transitive false
 	}

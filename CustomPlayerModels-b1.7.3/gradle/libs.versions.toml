@@ -1,0 +1,21 @@
+[versions]
+fabricLoom = "1.15.3"
+babricLoomExtension = "1.15.3"
+slf4j = "1.8.0-beta4"
+log4jSlf4jImpl = "2.17.2"
+jankson = "1.2.1"
+brigadier = "1.0.18"
+modmenuBeta = "1.8.5-beta.3"
+failureaccess = "1.0.1"
+
+[plugins]
+fabricLoom = { id = "fabric-loom", version.ref = "fabricLoom" }
+babricLoomExtension = { id = "babric-loom-extension", version.ref = "babricLoomExtension" }
+
+[libraries]
+slf4jApi = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+log4jSlf4jImpl = { module = "org.apache.logging.log4j:log4j-slf4j18-impl", version.ref = "log4jSlf4jImpl" }
+jankson = { module = "blue.endless:jankson", version.ref = "jankson" }
+brigadier = { module = "com.mojang:brigadier", version.ref = "brigadier" }
+modmenuBeta = { module = "maven.modrinth:modmenu-beta", version.ref = "modmenuBeta" }
+failureaccess = { module = "com.google.guava:failureaccess", version.ref = "failureaccess" }
