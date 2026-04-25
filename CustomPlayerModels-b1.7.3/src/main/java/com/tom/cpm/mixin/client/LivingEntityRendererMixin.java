@@ -27,7 +27,7 @@ public class LivingEntityRendererMixin {
 		Object r = this;
 		if (r instanceof PlayerEntityRenderer && model instanceof BipedEntityModel) {
 			PlayerEntityRenderer rp = (PlayerEntityRenderer) r;
-			if(model == rp.field_295 || model == rp.field_296) {
+			if(model == rp.armor1 || model == rp.armor2) {
 				PlayerRenderManager m = CustomPlayerModelsClient.mc.getPlayerRenderManager();
 				BipedEntityModel player = rp.bipedModel;
 				BipedEntityModel armor = (BipedEntityModel) model;

@@ -1,7 +1,7 @@
 package com.tom.cpm.server;
 
 import net.mine_diver.unsafeevents.listener.EventListener;
-import net.minecraft.class_69;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.modificationstation.stationapi.api.event.registry.MessageListenerRegistryEvent;
 import net.modificationstation.stationapi.api.registry.Registry;
 
@@ -15,7 +15,7 @@ public class CPMServer {
 	public static void registerServerListeners(MessageListenerRegistryEvent ev) {
 		ServerHandler.netHandler.registerIn(r -> {
 			Registry.register(ev.registry, r, (p, m) -> {
-				ServerHandler.netHandler.receiveServer(r, new FastByteArrayInputStream(m.bytes), (ServerNetH) ((class_69) p).field_255);
+				ServerHandler.netHandler.receiveServer(r, new FastByteArrayInputStream(m.bytes), (ServerNetH) ((ServerPlayerEntity) p).networkHandler);
 			});
 		});
 	}

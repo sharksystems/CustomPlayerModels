@@ -78,7 +78,7 @@ public class MinecraftObject implements MinecraftClientAccess {
 		@Override
 		public void load(Image image) {
 			if (id == -1)id = GL11.glGenTextures();
-			Minecraft.INSTANCE.textureManager.method_1089(AWTImageIO.toBufferedImage(image), id);
+			Minecraft.INSTANCE.textureManager.load(AWTImageIO.toBufferedImage(image), id);
 		}
 
 		@Override

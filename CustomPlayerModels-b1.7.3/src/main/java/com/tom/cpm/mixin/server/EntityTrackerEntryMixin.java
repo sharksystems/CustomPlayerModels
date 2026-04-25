@@ -6,8 +6,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.minecraft.class_174;
-import net.minecraft.class_69;
+import net.minecraft.server.entity.EntityTrackerEntry;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
@@ -15,15 +15,15 @@ import net.minecraft.server.network.ServerPlayNetworkHandler;
 import com.tom.cpm.common.ServerHandler;
 import com.tom.cpm.shared.network.NetH.ServerNetH;
 
-@Mixin(class_174.class)
+@Mixin(EntityTrackerEntry.class)
 public class EntityTrackerEntryMixin {
-	public @Shadow Entity field_597;
+	public @Shadow Entity currentTrackedEntity;
 
-	@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;method_943()Z"), method = "method_601(Lnet/minecraft/class_69;)V")
-	public void onStartTracking(class_69 trackingPlayer, CallbackInfo cbi) {
-		ServerPlayNetworkHandler handler = trackingPlayer.field_255;
+	@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;isSleeping()Z"), method = "updateListener(Lnet/minecraft/entity/player/ServerPlayerEntity;)V")
+	public void onStartTracking(ServerPlayerEntity trackingPlayer, CallbackInfo cbi) {
+		ServerPlayNetworkHandler handler = trackingPlayer.networkHandler;
 		if (((ServerNetH) handler).cpm$hasMod()) {
-			ServerHandler.netHandler.sendPlayerData((PlayerEntity) field_597, trackingPlayer);
+			ServerHandler.netHandler.sendPlayerData((PlayerEntity) currentTrackedEntity, trackingPlayer);
 		}
 	}
 }
