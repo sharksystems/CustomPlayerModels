@@ -11,11 +11,11 @@ public class PlayerAnimUpdater implements BiConsumer<PlayerEntity, ServerAnimati
 	@Override
 	public void accept(PlayerEntity t, ServerAnimationState u) {
 		u.updated = true;
-		u.falling = t.field_1636;
+		u.falling = t.fallDistance;
 		u.health = t.health / 20f;
 		u.air = Math.max(t.air / 300f, 0);
 		//u.hunger = t.getFoodStats().getFoodLevel() / 20f;
-		u.inMenu = t.container != t.playerContainer;
+		u.inMenu = false;
 	}
 
 }

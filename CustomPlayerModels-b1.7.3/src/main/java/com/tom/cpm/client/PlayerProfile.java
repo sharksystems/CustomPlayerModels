@@ -74,17 +74,17 @@ public class PlayerProfile extends Player<PlayerEntity> implements IPlayerProfil
 	@Override
 	public void updateFromPlayer(PlayerEntity player) {
 		animState.resetPlayer();
-		if(player.method_943())animState.sleeping = true;
+		if(player.isSleeping())animState.sleeping = true;
 		if(player.dead)animState.dying = true;
-		if(player.method_1360())animState.riding = true;
-		if(player.method_1373())animState.sneaking = true;
-		if(player.method_1334())animState.retroSwimming = true;
+		if(player.hasVehicle())animState.riding = true;
+		if(player.isSneaking())animState.sneaking = true;
+		if(player.isSubmergedInWater())animState.retroSwimming = true;
 		animState.moveAmountX = round(player.x - player.prevX);
 		animState.moveAmountY = round(player.y - player.prevY);
 		animState.moveAmountZ = round(player.z - player.prevZ);
-		animState.yaw = player.yaw * 2 - player.field_1012;
+		animState.yaw = player.yaw * 2 - player.bodyYaw;
 		animState.pitch = player.pitch;
-		animState.bodyYaw = player.field_1012;
+		animState.bodyYaw = player.bodyYaw;
 
 		animState.encodedState = encGesture;
 
@@ -95,12 +95,12 @@ public class PlayerProfile extends Player<PlayerEntity> implements IPlayerProfil
 		animState.mainHand = Hand.RIGHT;
 		animState.activeHand = animState.mainHand;
 		animState.hurtTime = player.hurtTime;
-		animState.isOnLadder = player.method_932();
-		animState.isBurning = player.method_1359();
+		animState.isOnLadder = player.isOnLadder();
+		animState.isBurning = player.isOnFire();
 		animState.inGui = inGui;
 		PlayerInventory.setInv(animState, player.inventory);
 		WorldImpl.setWorld(animState, player);
-		if (player.field_1595 != null)animState.vehicle = EntityTypeHandlerImpl.impl.wrap(player.field_1595.getClass());
+		if (player.vehicle != null)animState.vehicle = EntityTypeHandlerImpl.impl.wrap(player.vehicle.getClass());
 	}
 
 	private float round(double d) {
@@ -112,7 +112,7 @@ public class PlayerProfile extends Player<PlayerEntity> implements IPlayerProfil
 		if(model instanceof BipedEntityModel) {
 			BipedEntityModel m = (BipedEntityModel) model;
 			animState.resetModel();
-			animState.attackTime = m.handWingProgress;
+			animState.attackTime = m.handSwingProgress;
 			animState.leftArm = ArmPose.EMPTY;
 			if(m.rightArmPose)animState.rightArm = ArmPose.ITEM;
 			if(m.leftArmPose)animState.leftArm = ArmPose.ITEM;

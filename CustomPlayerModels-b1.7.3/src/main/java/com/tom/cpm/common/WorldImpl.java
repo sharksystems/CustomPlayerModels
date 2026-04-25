@@ -1,6 +1,6 @@
 package com.tom.cpm.common;
 
-import net.minecraft.class_56;
+import net.minecraft.world.LightType;
 import net.minecraft.entity.Entity;
 
 import com.tom.cpl.block.Biome;
@@ -22,20 +22,20 @@ public class WorldImpl implements World {
 		i.y = (int) ent.y;
 		i.z = (int) ent.z;
 		a.dayTime = l.getTime();
-		a.skyLight = l.method_164(class_56.SKY, i.x, i.y, i.z);
-		a.blockLight = l.method_164(class_56.BLOCK, i.x, i.y, i.z);
+		a.skyLight = l.getBrightness(LightType.SKY, i.x, i.y, i.z);
+		a.blockLight = l.getBrightness(LightType.BLOCK, i.x, i.y, i.z);
 	}
 
 	@Override
 	public BlockState getBlock(int x, int y, int z) {
 		int block = level.call(l -> l.getBlockId(this.x + x, this.y + y, this.z + z), 0);
-		int meta = level.call(l -> l.method_1778(this.x + x, this.y + y, this.z + z), 0);
+		int meta = level.call(l -> l.getBlockMeta(this.x + x, this.y + y, this.z + z), 0);
 		return BlockStateHandlerImpl.impl.wrap(new BlockMeta(block, meta));
 	}
 
 	@Override
 	public boolean isCovered() {
-		return level.call(l -> l.method_249(x, y, z), false);
+		return level.call(l -> l.hasSkyLight(x, y, z), false);
 	}
 
 	@Override
@@ -55,12 +55,12 @@ public class WorldImpl implements World {
 
 	@Override
 	public WeatherType getWeather() {
-		return level.call(l -> l.method_269() ? WeatherType.THUNDER : l.method_270() ? WeatherType.RAIN : WeatherType.CLEAR, WeatherType.CLEAR);
+		return level.call(l -> l.isThundering() ? WeatherType.THUNDER : l.isRaining() ? WeatherType.RAIN : WeatherType.CLEAR, WeatherType.CLEAR);
 	}
 
 	@Override
 	public Biome getBiome() {
-		return level.call(l -> BiomeHandlerImpl.impl.wrap(l.method_1781().method_1787(x, z)), null);
+		return level.call(l -> BiomeHandlerImpl.impl.wrap(l.method_1781().getBiome(x, z)), null);
 	}
 
 	@Override

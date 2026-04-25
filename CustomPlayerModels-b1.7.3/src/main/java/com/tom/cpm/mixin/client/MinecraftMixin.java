@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-import net.minecraft.class_52;
+import net.minecraft.world.storage.WorldStorage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.gui.screen.Screen;
@@ -47,7 +47,7 @@ public abstract class MinecraftMixin {
 
 	@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/Box;resetCacheCount()V"), method = "run()V")
 	public void onRenderTick(CallbackInfo cbi) {
-		CustomPlayerModelsClient.mc.getPlayerRenderManager().getAnimationEngine().update(this.timer.field_2370);
+		CustomPlayerModelsClient.mc.getPlayerRenderManager().getAnimationEngine().update(this.timer.partialTick);
 	}
 
 	@Inject(at = @At("HEAD"), method = "setScreen(Lnet/minecraft/client/gui/screen/Screen;)V", cancellable = true)
@@ -63,13 +63,13 @@ public abstract class MinecraftMixin {
 		if(screen instanceof GuiImpl)((GuiImpl)screen).onOpened();
 	}
 
-	@Inject(at = @At(value = "NEW", target = "net/minecraft/world/World", shift = Shift.AFTER), method = "method_2120(Ljava/lang/String;Ljava/lang/String;J)V", locals = LocalCapture.CAPTURE_FAILHARD)
-	public void onStartWorld(String string, String string2, long l, CallbackInfo cbi, class_52 sh) {
+	@Inject(at = @At(value = "NEW", target = "net/minecraft/world/World", shift = Shift.AFTER), method = "startGame(Ljava/lang/String;Ljava/lang/String;J)V", locals = LocalCapture.CAPTURE_FAILHARD)
+	public void onStartWorld(String string, String string2, long l, CallbackInfo cbi, WorldStorage sh) {
 		EmulNetwork.reset();
 		MinecraftObjectHolder.setServerObject(new MinecraftServerObject(sh));
 	}
 
-	@Inject(at = @At("HEAD"), method = "method_2115(Lnet/minecraft/world/World;Ljava/lang/String;Lnet/minecraft/entity/player/PlayerEntity;)V")
+	@Inject(at = @At("HEAD"), method = "setWorld(Lnet/minecraft/world/World;Ljava/lang/String;Lnet/minecraft/entity/player/PlayerEntity;)V")
 	public void onSetWorld(World world, String string, PlayerEntity arg2, CallbackInfo cbi) {
 		if (world == null) {
 			CustomPlayerModelsClient.INSTANCE.onLogout();
@@ -79,7 +79,7 @@ public abstract class MinecraftMixin {
 		}
 	}
 
-	@Inject(at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;player:Lnet/minecraft/entity/player/ClientPlayerEntity;", shift = Shift.AFTER), method = "method_2115(Lnet/minecraft/world/World;Ljava/lang/String;Lnet/minecraft/entity/player/PlayerEntity;)V")
+	@Inject(at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;player:Lnet/minecraft/entity/player/ClientPlayerEntity;", shift = Shift.AFTER), method = "setWorld(Lnet/minecraft/world/World;Ljava/lang/String;Lnet/minecraft/entity/player/PlayerEntity;)V")
 	public void onSetPlayer(World world, String string, PlayerEntity arg2, CallbackInfo cbi) {
 		if (player != null && !isWorldRemote())
 			ServerHandler.netHandler.onJoin(player);
@@ -88,7 +88,7 @@ public abstract class MinecraftMixin {
 	@Inject(at = @At("HEAD"), method = "tick()V")
 	public void onTick(CallbackInfo cbi) {
 		CustomPlayerModelsClient.INSTANCE.clientTickStart();
-		CustomPlayerModelsClient.mc.getPlayerRenderManager().getAnimationEngine().update(this.timer.field_2370);
+		CustomPlayerModelsClient.mc.getPlayerRenderManager().getAnimationEngine().update(this.timer.partialTick);
 	}
 
 	@Inject(at = @At("RETURN"), method = "tick()V")

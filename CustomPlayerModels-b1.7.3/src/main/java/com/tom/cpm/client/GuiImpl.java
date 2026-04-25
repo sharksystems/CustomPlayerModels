@@ -15,9 +15,6 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
-import net.minecraft.class_564;
-import net.minecraft.class_583;
-import net.minecraft.class_629;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.gui.screen.Screen;
@@ -354,10 +351,10 @@ public class GuiImpl extends Screen implements IGui {
 				public void render() {
 					if (this.enabled) {
 						boolean var1 = this.focused && this.focusedTicks / 6 % 2 == 0;
-						this.drawStringWithShadow(this.textRenderer, this.getText() + (var1 ? "_" : ""), this.x + 4,
+						this.textRenderer.drawWithShadow(this.getText() + (var1 ? "_" : ""), this.x + 4,
 								this.y + (this.height - 8) / 2, colors.label_text_color);
 					} else {
-						this.drawStringWithShadow(this.textRenderer, this.getText(), this.x + 4, this.y + (this.height - 8) / 2,
+						this.textRenderer.drawWithShadow(this.getText(), this.x + 4, this.y + (this.height - 8) / 2,
 								7368816);
 					}
 
@@ -586,17 +583,11 @@ public class GuiImpl extends Screen implements IGui {
 				if(minecraft.options.guiScale != vanillaScale) {
 					minecraft.options.guiScale = vanillaScale;
 					vanillaScale = -1;
-					class_564 scaledresolution = new class_564(this.minecraft.options, this.minecraft.displayWidth, this.minecraft.displayHeight);
-					int j = scaledresolution.method_1857();
-					int k = scaledresolution.method_1858();
-					this.init(this.minecraft, j, k);
+					this.init(this.minecraft, this.width, this.height);
 				}
 			} else {
 				minecraft.options.guiScale = value;
-				class_564 scaledresolution = new class_564(this.minecraft.options, this.minecraft.displayWidth, this.minecraft.displayHeight);
-				int j = scaledresolution.method_1857();
-				int k = scaledresolution.method_1858();
-				this.init(this.minecraft, j, k);
+				this.init(this.minecraft, this.width, this.height);
 			}
 		}
 	}
@@ -668,11 +659,11 @@ public class GuiImpl extends Screen implements IGui {
 
 		GL11.glPushMatrix();
 		GL11.glRotatef(120.0F, 1.0F, 0.0F, 0.0F);
-		class_583.method_1930();
+		GL11.glEnable(GL11.GL_LIGHTING);
 		GL11.glPopMatrix();
 
-		itemRenderer.method_1487(this.textRenderer, this.minecraft.textureManager, s, x, y);
-		itemRenderer.method_1488(this.textRenderer, this.minecraft.textureManager, s, x, y);
+		itemRenderer.renderGuiItem(this.textRenderer, this.minecraft.textureManager, s, x, y);
+		itemRenderer.renderGuiItemDecoration(this.textRenderer, this.minecraft.textureManager, s, x, y);
 		GL11.glDisable(GL11.GL_DEPTH_TEST);
 		GL11.glPopMatrix();
 	}
@@ -686,7 +677,7 @@ public class GuiImpl extends Screen implements IGui {
 	@SuppressWarnings("unchecked")
 	protected void drawItemStackTooltip(ItemStack par1ItemStack, int par2, int par3) {
 		List<String> list = new ArrayList<>();
-		list.add(class_629.method_2049(par1ItemStack.getTranslationKey() + ".name"));
+		list.add(Lang.format(par1ItemStack.getTranslationKey() + ".name"));
 
 		this.drawHoveringText(list, par2, par3, this.textRenderer);
 	}
@@ -694,7 +685,7 @@ public class GuiImpl extends Screen implements IGui {
 	protected void drawHoveringText(List<String> par1List, int par2, int par3, TextRenderer font) {
 		if (!par1List.isEmpty()) {
 			GL11.glDisable(32826);
-			class_583.method_1927();
+			GL11.glDisable(GL11.GL_LIGHTING);
 			GL11.glDisable(2896);
 			GL11.glDisable(2929);
 			int k = 0;
@@ -753,7 +744,7 @@ public class GuiImpl extends Screen implements IGui {
 			//itemRenderer.zOffset = 0.0F;
 			GL11.glEnable(2896);
 			GL11.glEnable(2929);
-			class_583.method_1930();
+			GL11.glEnable(GL11.GL_LIGHTING);
 			GL11.glEnable(32826);
 		}
 

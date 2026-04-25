@@ -5,7 +5,7 @@ import java.nio.FloatBuffer;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
-import net.minecraft.class_583;
+import net.minecraft.client.render.platform.Lighting;
 import net.minecraft.client.Minecraft;
 
 import com.tom.cpl.math.Box;
@@ -59,7 +59,7 @@ public class Panel3dImpl extends Panel3dNative {
 		} finally {
 			GL11.glDisable(GL11.GL_DEPTH_TEST);
 			GL11.glPopMatrix();
-			class_583.method_1927();
+			Lighting.turnOff();
 		}
 	}
 

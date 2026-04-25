@@ -28,8 +28,8 @@ public class PlayerEntityRendererMixin extends LivingEntityRenderer {
 	}
 
 	public @Shadow BipedEntityModel bipedModel;
-	public @Shadow BipedEntityModel field_295;
-	public @Shadow BipedEntityModel field_296;
+	public @Shadow BipedEntityModel armor1;
+	public @Shadow BipedEntityModel armor2;
 
 	@Inject(at = @At(value = "HEAD"), method = "renderHand()V")
 	public void onHandPre(CallbackInfo cbi) {
@@ -53,7 +53,7 @@ public class PlayerEntityRendererMixin extends LivingEntityRenderer {
 		CustomPlayerModelsClient.INSTANCE.playerRenderPost((PlayerEntityRenderer) (Object) this);
 	}
 
-	@Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/PlayerEntityRenderer;method_2027(Ljava/lang/String;Ljava/lang/String;)Z"), method = "method_827(Lnet/minecraft/entity/player/PlayerEntity;F)V")
+	@Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/PlayerEntityRenderer;bindDownloadedTexture(Ljava/lang/String;Ljava/lang/String;)Z"), method = "renderMore(Lnet/minecraft/entity/player/PlayerEntity;F)V")
 	public boolean onRenderCape(PlayerEntityRenderer r, String string, String string2, PlayerEntity player, float partialTicks) {
 		Player<?> pl = CustomPlayerModelsClient.INSTANCE.manager.getBoundPlayer();
 		if(pl != null) {
@@ -66,10 +66,10 @@ public class PlayerEntityRendererMixin extends LivingEntityRenderer {
 				return false;
 			}
 		}
-		return method_2027(string, string2);
+		return bindDownloadedTexture(string, string2);
 	}
 
-	@Inject(at = @At("HEAD"), method = "method_821(Lnet/minecraft/entity/player/PlayerEntity;DDD)V", cancellable = true)
+	@Inject(at = @At("HEAD"), method = "renderNameTag(Lnet/minecraft/entity/player/PlayerEntity;DDD)V", cancellable = true)
 	protected void onRenderName(PlayerEntity entity, double x, double y, double z, CallbackInfo cbi) {
 		if (CustomPlayerModelsClient.INSTANCE.onRenderName(this, entity, x, y, z)) {
 			cbi.cancel();

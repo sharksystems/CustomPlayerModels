@@ -5,16 +5,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import net.minecraft.class_153;
-
+import net.minecraft.world.biome.Biome;
 import com.tom.cpl.block.BiomeHandler;
 
-public class BiomeHandlerImpl extends BiomeHandler<class_153> {
+public class BiomeHandlerImpl extends BiomeHandler<Biome> {
 	public static final BiomeHandlerImpl impl = new BiomeHandlerImpl();
 
 	@Override
 	public List<com.tom.cpl.block.Biome> listNativeEntries(String tag) {
-		class_153 b = Arrays.stream(class_153.field_898).filter(e -> e.field_888.equals(tag)).findFirst().orElse(null);
+		Biome b = Arrays.stream(Biome.BIOMES).filter(e -> e.name.equals(tag)).findFirst().orElse(null);
 		if (b != null)return Collections.singletonList(wrap(b));
 		return Collections.emptyList();
 	}
@@ -30,43 +29,43 @@ public class BiomeHandlerImpl extends BiomeHandler<class_153> {
 	}
 
 	@Override
-	public boolean isInTag(String tag, class_153 state) {
+	public boolean isInTag(String tag, Biome state) {
 		return getBiomeId(state).equals(tag);
 	}
 
 	@Override
-	public List<String> listTags(class_153 state) {
+	public List<String> listTags(Biome state) {
 		return Collections.emptyList();
 	}
 
 	@Override
 	public List<com.tom.cpl.block.Biome> getAllElements() {
-		return Arrays.stream(class_153.field_898).map(this::wrap).collect(Collectors.toList());
+		return Arrays.stream(Biome.BIOMES).map(this::wrap).collect(Collectors.toList());
 	}
 
 	@Override
-	public boolean equals(class_153 a, class_153 b) {
+	public boolean equals(Biome a, Biome b) {
 		return a == b;
 	}
 
 	@Override
-	public String getBiomeId(class_153 state) {
-		return state.field_888;
+	public String getBiomeId(Biome state) {
+		return state.name;
 	}
 
 	@Override
-	public float getTemperature(class_153 state) {
+	public float getTemperature(Biome state) {
 		return 0;//state.temperature;
 	}
 
 	@Override
-	public float getHumidity(class_153 state) {
+	public float getHumidity(Biome state) {
 		return 0;//state.rainfall;
 	}
 
 	@Override
-	public RainType getRainType(class_153 state) {
-		return state.field_896 ? RainType.SNOW : state.field_897 ? RainType.RAIN : RainType.NONE;
+	public RainType getRainType(Biome state) {
+		return state.hasSnow ? RainType.SNOW : state.hasRain ? RainType.RAIN : RainType.NONE;
 	}
 
 	@Override

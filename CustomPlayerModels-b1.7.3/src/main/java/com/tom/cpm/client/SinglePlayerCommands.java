@@ -3,7 +3,7 @@ package com.tom.cpm.client;
 import java.util.List;
 import java.util.StringTokenizer;
 
-import net.minecraft.Item;
+import net.minecraft.item.Item;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 
@@ -53,7 +53,7 @@ public class SinglePlayerCommands {
 					long timeBaseDay = mc.world.getTime() / 24000L * 24000L;
 					long elapsedDay = mc.world.getTime() % 24000L;
 					if (timeSet > elapsedDay) timeBaseDay += 24000L;
-					mc.world.method_262().setTime(timeBaseDay + timeSet);
+					mc.world.getProperties().setTime(timeBaseDay + timeSet);
 					mc.inGameHud.addChatMessage("Time set to " + timeSet);
 				}
 			} else if ("/tp".equals(cmd)) {
@@ -74,7 +74,7 @@ public class SinglePlayerCommands {
 						z = Double.parseDouble(tokens [3]);
 					} catch (Exception e) { }
 
-					mc.player.method_1341(x, y, z, mc.player.yaw, mc.player.pitch);
+					mc.player.setPositionAndAnglesKeepPrevAngles(x, y, z, mc.player.yaw, mc.player.pitch);
 					mc.inGameHud.addChatMessage("Teleporting to " + x + " " + y + " " + z);
 				}
 			} else if ("/give".equals(cmd)) {
@@ -100,7 +100,7 @@ public class SinglePlayerCommands {
 							amount = 64;
 						}
 
-						mc.player.method_513(new ItemStack(var21, amount, meta));
+						mc.player.dropItem(new ItemStack(var21, amount, meta));
 					} else {
 						mc.inGameHud.addChatMessage("There's no item with id " + var21);
 					}
@@ -108,7 +108,7 @@ public class SinglePlayerCommands {
 					mc.inGameHud.addChatMessage("There's no item with id " + tokens[1]);
 				}
 			} else if ("/toggledownfall".equals(cmd)) {
-				mc.world.method_289(mc.world.method_270() ? 0 : 1);
+				mc.world.setRainGradient(mc.world.isRaining() ? 0 : 1);
 				mc.inGameHud.addChatMessage("Toggling rain and snow, hold on...");
 			} else {
 				cpm.onCommand(null, command.substring(1));

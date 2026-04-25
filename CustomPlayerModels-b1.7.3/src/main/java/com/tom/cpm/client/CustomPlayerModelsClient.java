@@ -81,15 +81,15 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 		manager.bindPlayer(entityPlayer, null, renderer.bipedModel);
 		manager.bindSkin(renderer.bipedModel, TextureSheetType.SKIN);
 		BipedEntityModel model = renderer.bipedModel;
-		manager.bindArmor(model, renderer.field_295, 1);
-		manager.bindArmor(model, renderer.field_296, 2);
-		manager.bindSkin(renderer.field_295, TextureSheetType.ARMOR1);
-		manager.bindSkin(renderer.field_296, TextureSheetType.ARMOR2);
+		manager.bindArmor(model, renderer.armor1, 1);
+		manager.bindArmor(model, renderer.armor2, 2);
+		manager.bindSkin(renderer.armor1, TextureSheetType.ARMOR1);
+		manager.bindSkin(renderer.armor2, TextureSheetType.ARMOR2);
 	}
 
 	public void playerRenderPost(PlayerEntityRenderer renderer) {
-		manager.unbind(renderer.field_296);
-		manager.unbind(renderer.field_295);
+		manager.unbind(renderer.armor2);
+		manager.unbind(renderer.armor1);
 		manager.unbindClear(renderer.bipedModel);
 	}
 
@@ -97,7 +97,7 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 		if(!minecraft.paused) {
 			mc.getPlayerRenderManager().getAnimationEngine().tick();
 
-			if(minecraft.player != null && minecraft.player.field_1623 && Keyboard.isKeyDown(minecraft.options.jumpKey.code)) {
+			if(minecraft.player != null && minecraft.player.onGround && Keyboard.isKeyDown(minecraft.options.jumpKey.code)) {
 				manager.jump(minecraft.player);
 			}
 		}
@@ -131,7 +131,7 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 				if(st != null) {
 					float f = 1.6F;
 					float f1 = 0.016666668F * f / 2;
-					double d3 = entity.method_1352(EntityRenderDispatcher.field_2489.field_2496);
+					double d3 = entity.getSquaredDistance(EntityRenderDispatcher.INSTANCE.cameraEntity);
 
 					if (d3 < 32*32) {
 						double y = yIn;
@@ -139,13 +139,13 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 						GL11.glTranslated(0, 0.125F, 0);
 						String s = st.remap();
 
-						if (entity.method_1373()) {
+						if (entity.isSneaking()) {
 							TextRenderer fontrenderer = minecraft.textRenderer;
 							GL11.glPushMatrix();
-							GL11.glTranslatef((float)xIn + 0.0F, (float)y + entity.spacingY + 0.5F, (float)zIn);
+							GL11.glTranslatef((float)xIn + 0.0F, (float)y + entity.height + 0.5F, (float)zIn);
 							GL11.glNormal3f(0.0F, 1.0F, 0.0F);
-							GL11.glRotatef(-EntityRenderDispatcher.field_2489.field_2497, 0.0F, 1.0F, 0.0F);
-							GL11.glRotatef(EntityRenderDispatcher.field_2489.field_2498, 1.0F, 0.0F, 0.0F);
+							GL11.glRotatef(-EntityRenderDispatcher.INSTANCE.yaw, 0.0F, 1.0F, 0.0F);
+							GL11.glRotatef(EntityRenderDispatcher.INSTANCE.pitch, 1.0F, 0.0F, 0.0F);
 							GL11.glScalef(-f1, -f1, f1);
 							GL11.glDisable(GL11.GL_LIGHTING);
 							GL11.glTranslatef(0.0F, 0.25F / f1, 0.0F);
@@ -181,26 +181,26 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 	}
 
 	protected boolean canRenderName(LivingEntity p_110813_1_) {
-		return Minecraft.method_2146() && p_110813_1_.field_1594 == null;
+		return Minecraft.isDisplayGui() && p_110813_1_.passenger == null;
 	}
 
 	protected void renderLivingLabel(LivingEntity p_96449_1_, double p_96449_2_, double p_96449_4_, double p_96449_6_, String p_96449_8_, float p_96449_9_, double p_96449_10_) {
-		if (p_96449_1_.method_943())this.renderLivingLabel0(p_96449_1_, p_96449_8_, p_96449_2_, p_96449_4_ - 1.5D, p_96449_6_, 64);
+		if (p_96449_1_.isSleeping())this.renderLivingLabel0(p_96449_1_, p_96449_8_, p_96449_2_, p_96449_4_ - 1.5D, p_96449_6_, 64);
 		else this.renderLivingLabel0(p_96449_1_, p_96449_8_, p_96449_2_, p_96449_4_, p_96449_6_, 64);
 	}
 
 	protected void renderLivingLabel0(Entity p_147906_1_, String p_147906_2_, double p_147906_3_, double p_147906_5_, double p_147906_7_, int p_147906_9_) {
-		double d3 = p_147906_1_.method_1352(EntityRenderDispatcher.field_2489.field_2496);
+		double d3 = p_147906_1_.getSquaredDistance(EntityRenderDispatcher.INSTANCE.cameraEntity);
 
 		if (d3 <= p_147906_9_ * p_147906_9_) {
 			TextRenderer fontrenderer = minecraft.textRenderer;
 			float f = 1.6F;
 			float f1 = 0.016666668F * f / 2;
 			GL11.glPushMatrix();
-			GL11.glTranslatef((float)p_147906_3_ + 0.0F, (float)p_147906_5_ + p_147906_1_.spacingY + 0.5F, (float)p_147906_7_);
+			GL11.glTranslatef((float)p_147906_3_ + 0.0F, (float)p_147906_5_ + p_147906_1_.height + 0.5F, (float)p_147906_7_);
 			GL11.glNormal3f(0.0F, 1.0F, 0.0F);
-			GL11.glRotatef(-EntityRenderDispatcher.field_2489.field_2497, 0.0F, 1.0F, 0.0F);
-			GL11.glRotatef(EntityRenderDispatcher.field_2489.field_2498, 1.0F, 0.0F, 0.0F);
+			GL11.glRotatef(-EntityRenderDispatcher.INSTANCE.yaw, 0.0F, 1.0F, 0.0F);
+			GL11.glRotatef(EntityRenderDispatcher.INSTANCE.pitch, 1.0F, 0.0F, 0.0F);
 			GL11.glScalef(-f1, -f1, f1);
 			GL11.glDisable(GL11.GL_LIGHTING);
 			GL11.glDepthMask(false);
@@ -245,19 +245,19 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 		mc.onLogOut();
 	}
 
-	//Copy from PlayerEntityRenderer.method_827
+	//Copy from PlayerEntityRenderer.renderMore
 	public static void renderCape(PlayerEntity playerIn, float partialTicks, BipedEntityModel model, ModelDefinition modelDefinition) {
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0.0F, 0.0F, 0.125F);
 		float f5, f6, f7;
 		if(playerIn != null) {
-			double d3 = playerIn.field_530 + (playerIn.field_533 - playerIn.field_530) * partialTicks
+			double d3 = playerIn.prevCapeX + (playerIn.capeX - playerIn.prevCapeX) * partialTicks
 					- (playerIn.prevX + (playerIn.x - playerIn.prevX) * partialTicks);
-			double d4 = playerIn.field_531 + (playerIn.field_534 - playerIn.field_531) * partialTicks
+			double d4 = playerIn.prevCapeY + (playerIn.capeY - playerIn.prevCapeY) * partialTicks
 					- (playerIn.prevY + (playerIn.y - playerIn.prevY) * partialTicks);
-			double d0 = playerIn.field_532 + (playerIn.field_535 - playerIn.field_532) * partialTicks
+			double d0 = playerIn.prevCapeZ + (playerIn.capeZ - playerIn.prevCapeZ) * partialTicks
 					- (playerIn.prevZ + (playerIn.z - playerIn.prevZ) * partialTicks);
-			float f4 = playerIn.field_1013 + (playerIn.field_1012 - playerIn.field_1013) * partialTicks;
+			float f4 = playerIn.lastBodyYaw + (playerIn.bodyYaw - playerIn.lastBodyYaw) * partialTicks;
 
 			double d1 = MathHelper.sin(f4 * (float)Math.PI / 180.0F);
 			double d2 = (-MathHelper.cos(f4 * (float)Math.PI / 180.0F));
@@ -281,9 +281,9 @@ public class CustomPlayerModelsClient implements ClientModInitializer, SidedHand
 				f6 = 0.0F;
 			}
 
-			float var18 = playerIn.field_524 + (playerIn.field_525 - playerIn.field_524) * partialTicks;
-			f5 += MathHelper.sin((playerIn.field_1634 + (playerIn.field_1635 - playerIn.field_1634) * partialTicks) * 6.0F) * 32.0F * var18;
-			if (playerIn.method_1373()) {
+			float var18 = playerIn.prevStepBobbingAmount + (playerIn.stepBobbingAmount - playerIn.prevStepBobbingAmount) * partialTicks;
+			f5 += MathHelper.sin((playerIn.prevHorizontalSpeed + (playerIn.horizontalSpeed - playerIn.prevHorizontalSpeed) * partialTicks) * 6.0F) * 32.0F * var18;
+			if (playerIn.isSneaking()) {
 				f5 += 25.0F;
 			}
 		} else {

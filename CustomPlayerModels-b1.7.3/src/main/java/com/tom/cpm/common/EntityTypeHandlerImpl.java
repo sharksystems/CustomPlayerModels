@@ -5,8 +5,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import net.minecraft.class_206;
-
+import net.minecraft.entity.EntityRegistry;
 import com.tom.cpl.block.entity.EntityType;
 import com.tom.cpl.block.entity.EntityTypeHandler;
 
@@ -18,7 +17,7 @@ public class EntityTypeHandlerImpl extends EntityTypeHandler<Class<?>> {
 		if(tag.charAt(0) == '#') {
 			return Collections.emptyList();
 		} else {
-			Class<?> item = (Class<?>) class_206.field_757.get(tag);
+			Class<?> item = (Class<?>) EntityRegistry.idToClass.get(tag);
 			if (item != null) {
 				return Collections.singletonList(wrap(item));
 			}
@@ -49,7 +48,7 @@ public class EntityTypeHandlerImpl extends EntityTypeHandler<Class<?>> {
 	@SuppressWarnings("unchecked")
 	@Override
 	public List<EntityType> getAllElements() {
-		return ((Set<Class<?>>) class_206.field_758.keySet()).stream().map(this::wrap).collect(Collectors.toList());
+		return ((Set<Class<?>>) EntityRegistry.classToId.keySet()).stream().map(this::wrap).collect(Collectors.toList());
 	}
 
 	@Override
@@ -59,7 +58,7 @@ public class EntityTypeHandlerImpl extends EntityTypeHandler<Class<?>> {
 
 	@Override
 	public String getEntityId(Class<?> state) {
-		return (String) class_206.field_758.get(state);
+		return (String) EntityRegistry.classToId.get(state);
 	}
 
 	@Override
